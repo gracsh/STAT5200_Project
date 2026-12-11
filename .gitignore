@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 .DS_Store
 data/raw/qwi_*.csv
+/data/raw/qwi/
+/data/raw/oesm19in4.zip
+/data/raw/*.part
