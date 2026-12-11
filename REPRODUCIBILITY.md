@@ -19,7 +19,7 @@ descriptive tables, and figures to `output/`. A fresh run overwrites the
 bundled outputs. A check on Python 3.13.18 regenerated all four figures,
 matched all six LaTeX tables exactly, and matched the five CSV tables within
 floating-point tolerance. Step 02 also reproduced the bundled industry
-exposure measures. Rebuilding the panel requires the original QWI extract.
+exposure measures.
 
 ## Inputs and provenance
 
@@ -36,6 +36,15 @@ and all three processed files are bundled. Large raw QWI extracts are stored
 locally in the ignored `data/raw/qwi/` directory.
 
 ## Rebuild the panel from raw QWI
+
+A local run using the original R2026Q4 LED extract and the May 2019 OEWS
+archive reproduced all 736,100 rows of the bundled panel exactly after
+sorting by state, industry, age group, year, and quarter. It also reproduced
+the two industry-measure files and all result tables within floating-point
+tolerance for CSVs, matched the LaTeX tables byte for byte, and regenerated
+all four figures. The OEWS workbook extracted from the archive matched the
+bundled workbook byte for byte. The raw QWI CSV and the full OEWS ZIP are
+kept outside the repository.
 
 Use the [LED Extraction Tool](https://ledextract.ces.census.gov/) to obtain
 QWI release R2026Q4, when available. Select state geography, private
