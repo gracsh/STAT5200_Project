@@ -1,45 +1,35 @@
-# Generative AI May Steal High-Earning Entry-Level Job Opportunities from Junior Workers
+# Generative AI and Early-Career Job Opportunities — STAT 5200
 
-STAT 5200 (Fall 2026) final project. This project replicates selected results from Tucker (2026), *You're (Not) Hired: Artificial Intelligence and Early Career Hiring in the Quarterly Workforce Indicators* (CES WP 26-27), and investigates whether declines in early-career hiring concentrate in high-wage and training-intensive industries.
+This repository is being prepared for the STAT 5200 (Fall 2026) final project. The study reproduces selected results inspired by Tucker (2026), *You're (Not) Hired: Artificial Intelligence and Early Career Hiring in the Quarterly Workforce Indicators*, and explores whether early-career job opportunities have declined disproportionately in high-paying and training-intensive industries.
 
-## Data sources
-- Census LEHD **Quarterly Workforce Indicators** (QWI, R2026Q4): employment, hires, separations and earnings by state × NAICS 3-digit industry × age × quarter, private sector, 2017Q1–2025Q4. [LED Extraction Tool](https://ledextract.ces.census.gov/)
-- **BLS OEWS May 2019**: industry-specific occupational staffing patterns.
-- **Eloundou et al. (2024)**: [GPT occupational exposure](https://github.com/openai/GPTs-are-GPTs), `occ_level.csv`.
-- **BLS Employment Projections**: education and on-the-job training by occupation.
+**Upload status: incomplete.** The setup files and documentation have been committed, but the five analysis scripts, data inputs, processed panel, generated result tables, and figures from the original project archive have **not yet been uploaded**. Please do not consider this repository independently reproducible until those files are present. The complete prepared project is available in the original `ai-early-career-github-ready.zip` archive shared in the ChatGPT conversation.
 
-Large raw QWI files are omitted. To obtain them via the LED Extraction Tool, select private-sector, all available states, NAICS 3-digit, sex = all, ages 14–99, 22–24, 25–34, 35–44 and 45–54; indicators Emp, HirA, Sep and EarnS; 2017Q1–2025Q4. Save exports in `data/raw/qwi/`. The original project archive includes a processed panel.
+## Data
+- U.S. Census LEHD [Quarterly Workforce Indicators](https://lehd.ces.census.gov/data/) (state × NAICS three-digit industry × age × quarter, employment/hiring/separation/earnings), private-sector quarterly data 2017–2025.
+- BLS May 2019 OEWS industry-specific occupational employment estimates.
+- [Eloundou et al. occupational AI exposure](https://github.com/openai/GPTs-are-GPTs).
+- BLS Employment Projections occupation education and training requirements.
 
-## Reproduce the project
+Raw QWI extracts can be obtained from the [LED Extraction Tool](https://ledextract.ces.census.gov/); keep large source extracts out of GitHub.
 
-Requires Python 3.10 or later.
+## Intended reproduction commands
+After **all project files have been uploaded**, set up a Python 3.10+ environment:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 bash run_all.sh
+# or from existing raw data:
+bash run_all.sh --skip-download
+# or from an existing processed panel:
+bash run_all.sh --from-processed
 python verify_project.py
 ```
 
-The analysis consists of:
-1. `src/01_download.py` — download QWI and OEWS.
-2. `src/02_build_exposure.py` — construct industry exposure and training measures.
-3. `src/03_build_panel.py` — construct age × state × industry × quarter panel.
-4. `src/04_models.py` — estimate event studies, DDD, heterogeneity and reallocation models.
-5. `src/05_figures.py` — prepare tables and figures.
+These commands do **not** run successfully in the current partial repository because the source scripts and data are not yet present.
 
-See `REPRODUCIBILITY.md` and `src/config.py` for assumptions, parameters and exact execution options.
+See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for source provenance and statistical limitations.
 
-## Research question and empirical approach
+## Research limitations
+AI exposure is not observed employer AI adoption. QWI cells cannot establish individual worker downgrading or long-term career progression. Differential post-2022 changes are observational and should not be described as causally identified without stronger assumptions.
 
-Does the expansion of generative AI disproportionately reduce hiring of younger workers in high-paying or training-intensive industries, potentially shifting their job opportunities toward lower-wage employment?
-
-The preferred event study relates industry-level AI exposure to post-2022 changes in log employment and hiring, absorbing state-industry and state-quarter fixed effects. A triple-difference specification compares younger and older workers within industry-state-quarter cells. QWI does **not** trace individual workers across industries, so changes in low-wage employment shares cannot establish individual occupational downgrading.
-
-## Outputs in the original project archive
-- `output/tables/`: descriptive, main model, heterogeneity, reallocation and robustness tables.
-- `output/figures/`: trends, event studies and reallocation figures.
-
-## Limitations
-AI exposure is potential task exposure, not observed firm AI adoption. Observational post-ChatGPT estimates are not automatically causal. Age is a proxy for seniority, and industry-level changes cannot establish individual career trajectories.
-
-The STAT 5200 LaTeX report should include introduction/literature, data, empirical models, fitted results with interpretations, conclusions and limitations, with a link to this GitHub repository.
+The final course report must be written in LaTeX, describe the problem and literature, data, fitted models and interpretation, conclusions and limitations, and link to the finished GitHub repository.
