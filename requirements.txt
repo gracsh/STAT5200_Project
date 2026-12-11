@@ -1,0 +1,8 @@
+# Versions the pipeline was tested with
+pandas==3.0.5
+numpy==2.5.3
+pyfixest==0.70.1
+matplotlib==3.11.2
+openpyxl==3.1.5
+pyarrow==26.0.1
+requests==2.34.2
