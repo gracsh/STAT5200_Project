@@ -1,4 +1,4 @@
-# Generative AI May Steal High-Earning Entry-Level Job Opportunities from Junior Workers
+# Generative AI and the Loss of High-Earning Entry-Level Jobs for Junior Workers
 
 Code for the STAT 5200 (Fall 2026) final project by Grace Chen. The project
 reproduces selected results from Tucker (2026), *"You're (Not) Hired: Artificial
@@ -48,16 +48,29 @@ low-pay share of young employment in each state on state-level exposure.
 
 - Ten quarters after 2022 Q4, the event-study estimate for employment among
   workers aged 22–24 in the top exposure quintile is −15.3 log points relative
-  to lower-exposure industries, using 2022 Q3 as the reference quarter.
+  to lower-exposure industries, using 2022 Q3 as the reference quarter (about
+  −14.2%). This is a single-quarter coefficient. Tucker (2026) reports −12.4%,
+  comparing the four quarters ending in 2025 Q2 with the four quarters ending in
+  2022 Q4, so the two numbers are close but not directly comparable.
   See [event-study estimates](output/tables/coefs_event.csv).
 - In the 2021–2025 pooled model, a one-standard-deviation increase in exposure
   is associated with 3.8 log points lower employment and 3.9 log points lower
   hires among workers aged 22–24. The full-window employment estimate is smaller
   and less precise. See [pooled estimates](output/tables/all_pooled_estimates.csv).
-- The triple-difference employment interaction is −7.8 log points for top-tercile
-  pay and −7.5 for top-tercile degree requirements. The interaction for
-  top-tercile training requirements is smaller and imprecise.
+- The triple-difference employment interaction (β2) is −7.8 log points for
+  top-tercile pay and −7.5 for top-tercile degree requirements. The total effect
+  in those industries (β1 + β2, with standard errors from the full cluster-robust
+  covariance matrix) is −7.5 (s.e. 1.1) for pay and −7.9 (s.e. 1.2) for degree
+  requirements. The estimate for other industries (β1) is small and not
+  statistically significant. The interaction for top-tercile training
+  requirements is smaller and imprecise.
   See [heterogeneity estimates](output/tables/tab_het.tex).
 - State AI exposure is associated with a higher share of young employment in
   low-pay industries. The young-minus-older share estimate is smaller and
-  sensitive to the sample window. See [reallocation estimates](output/tables/tab_realloc.tex).
+  sensitive to the sample window. Because the QWI are aggregate counts, these
+  estimates describe changes in employment shares, not individual workers
+  moving across industries. See [reallocation estimates](output/tables/tab_realloc.tex).
+- Sample statistics quoted in the report's Data section (missing and zero
+  observations by outcome, estimation sample sizes, and coverage of private
+  employment) are in [data statistics](output/tables/data_stats.csv), produced by
+  `src/06_data_stats.py`.

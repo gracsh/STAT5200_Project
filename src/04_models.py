@@ -118,6 +118,21 @@ def pooled(fit, terms) -> dict:
     return res
 
 
+def lincom(fit, a: str, b: str) -> tuple:
+    """Estimate, s.e. and p-value of coef[a] + coef[b], using the fit's
+    cluster-robust covariance and a t(G-1) reference distribution, the same
+    convention pyfixest uses for the individual coefficients."""
+    from scipy import stats
+    names = list(fit._coefnames)
+    i, j = names.index(a), names.index(b)
+    beta, V = np.asarray(fit._beta_hat), np.asarray(fit._vcov)
+    est = beta[i] + beta[j]
+    se = float(np.sqrt(V[i, i] + V[j, j] + 2 * V[i, j]))
+    df = int(np.min(fit._G)) - 1
+    p = float(2 * stats.t.sf(abs(est / se), df))
+    return est, se, p
+
+
 def stars(p: float) -> str:
     return "***" if p < 0.01 else "**" if p < 0.05 else "*" if p < 0.1 else ""
 
@@ -205,6 +220,7 @@ def model_heterogeneity(panel):
             f = pf.feols("ly ~ Epost + EpostH + Hpost | si + st", data=d, weights="w",
                          vcov={"CRV1": "naics3"})
             res[(hname, var, "DD")] = pooled(f, ["Epost", "EpostH"])
+            res[(hname, var, "DD")]["Total"] = lincom(f, "Epost", "EpostH")
             # Triple difference version
             d = win(log_outcome(d0, var, keys=("sia",)))
             d["H"] = (d[col] == 3).astype(int)
@@ -214,6 +230,7 @@ def model_heterogeneity(panel):
             f = pf.feols("ly ~ EYpost + EYpostH + YpostH | sia + sit + sat", data=d,
                          weights="w", vcov={"CRV1": "naics3"})
             res[(hname, var, "DDD")] = pooled(f, ["EYpost", "EYpostH"])
+            res[(hname, var, "DDD")]["Total"] = lincom(f, "EYpost", "EYpostH")
     # Exposure effect separately within each pay tercile (young, DD)
     d = win(log_outcome(y, "Emp"))
     for k in (1, 2, 3):
@@ -333,15 +350,16 @@ def main() -> None:
     tex_table([("Exposure $\\times$ Post", cells), ("N", ns)], cols, TAB / "tab_main.tex")
 
     # ---- Table 3: heterogeneity --------------------------------------------
-    cols, b1, b2, ns = [], [], [], []
+    cols, b1, b2, bt, ns = [], [], [], [], []
     for h, lab in [("wage", "Pay"), ("train", "Training"), ("degree", "Degree")]:
         for spec in ["DD", "DDD"]:
             r = het[(h, "Emp", spec)]
             k1, k2 = ("Epost", "EpostH") if spec == "DD" else ("EYpost", "EYpostH")
             cols.append(f"{lab} ({spec})")
-            b1.append(r[k1]); b2.append(r[k2]); ns.append(r["N"])
-    tex_table([("Exposure $\\times$ Post", b1),
-               ("Exposure $\\times$ Post $\\times$ High", b2), ("N", ns)],
+            b1.append(r[k1]); b2.append(r[k2]); bt.append(r["Total"]); ns.append(r["N"])
+    tex_table([("$\\beta_1$: Exposure $\\times$ Post (other industries)", b1),
+               ("$\\beta_2$: $\\times$ High (difference)", b2),
+               ("$\\beta_1+\\beta_2$: total effect in high group", bt), ("N", ns)],
               cols, TAB / "tab_het.tex")
 
     bt = het["by_wage_tercile"]

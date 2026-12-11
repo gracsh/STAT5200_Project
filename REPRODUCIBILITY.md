@@ -12,13 +12,15 @@ python -m pip install -r requirements.txt
 bash run_all.sh --from-processed
 ```
 
-This runs `04_models.py` and `05_figures.py`, using
+This runs `04_models.py`, `05_figures.py`, and `06_data_stats.py`, using
 `data/processed/qwi_panel.parquet` and
 `data/processed/industry_measures_full.csv`. It writes model estimates,
 descriptive tables, and figures to `output/`. A fresh run overwrites the
 bundled outputs. A check on Python 3.13.18 regenerated all four figures,
 matched all six LaTeX tables exactly, and matched the five CSV tables within
-floating-point tolerance. Step 02 also reproduced the bundled industry
+floating-point tolerance. Without the raw QWI extract, `06_data_stats.py`
+recomputes the missing-data and sample-size statistics and keeps the bundled
+private-employment coverage figures, which require the raw extract. Step 02 also reproduced the bundled industry
 exposure measures.
 
 ## Inputs and provenance

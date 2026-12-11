@@ -22,3 +22,4 @@ case "${1:-}" in
 esac
 python 04_models.py
 python 05_figures.py
+python 06_data_stats.py
